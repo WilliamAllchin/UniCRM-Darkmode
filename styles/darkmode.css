@@ -1,0 +1,942 @@
+/* ============================================================
+   UniCRM Dark Mode — darkmode.css
+   All rules scoped under body.dark-mode
+   ============================================================ */
+
+/* ── CSS custom property overrides ─────────────────────────────────────────
+   CSS variables cascade INTO shadow DOM, so setting them here covers LWC
+   components that read tokens via var(). Direct property rules below cover
+   elements in the light DOM (shadow DOM is handled by content.js injection).
+   ─────────────────────────────────────────────────────────────────────── */
+body.dark-mode {
+  /* LWC design tokens — old system */
+  --lwc-brandHeader: #0d1b2a;
+  --lwc-brandLightActive: #1e3a5f;
+  --lwc-brandPrimaryTransparent10: rgba(30, 58, 95, 0.3);
+  --lwc-colorBackgroundRowHover: #1e3a5f;
+  --lwc-colorBackground: #1a1a2e;
+  --lwc-colorBackgroundAlt: #16213e;
+  --lwc-colorBorder: #1e3a5f;
+  --lwc-colorText: #e0e0e0;
+  --lwc-colorTextDefault: #e0e0e0;
+  --lwc-colorTextLabel: #a0a8b8;
+  --lwc-colorTextPlaceholder: #556677;
+  --lwc-colorTextLink: #5a9fd4;
+  --lwc-colorBorderInput: #2a4a6b;
+  --lwc-colorBackgroundInput: #0f2036;
+  --lwc-inputColorBackground: #0f2036;
+  --lwc-inputBorderColor: #2a4a6b;
+  --lwc-inputTextColor: #e0e0e0;
+  --lwc-formElementColor: #e0e0e0;
+  --lwc-formLabelColor: #a0a8b8;
+  --lwc-cardColorBackground: #16213e;
+  --lwc-cardHeaderColor: #e0e0e0;
+  --lwc-brandPrimary: #1e6abf;
+  /* SDS / SLDS tokens — newer system */
+  --sds-c-input-color-background: #0f2036;
+  --slds-c-input-color-background: #0f2036;
+  --sds-c-input-color-border: #2a4a6b;
+  --slds-c-input-color-border: #2a4a6b;
+  --sds-c-input-text-color: #e0e0e0;
+  --sds-c-card-color-background: #16213e;
+  --slds-c-card-color-background: #16213e;
+  --sds-c-button-neutral-color-background: #162032;
+  --slds-c-button-neutral-color-border: #2a4a6b;
+
+  background-color: #1a1a2e !important;
+  color: #e0e0e0 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Lightning component host elements (light DOM — variables flow inward) ── */
+body.dark-mode lightning-input,
+body.dark-mode lightning-textarea,
+body.dark-mode lightning-select,
+body.dark-mode lightning-combobox,
+body.dark-mode lightning-card,
+body.dark-mode lightning-accordion,
+body.dark-mode lightning-accordion-section,
+body.dark-mode lightning-tab,
+body.dark-mode lightning-tabset,
+body.dark-mode lightning-button,
+body.dark-mode lightning-button-menu,
+body.dark-mode lightning-icon,
+body.dark-mode lightning-datatable,
+body.dark-mode lightning-record-form,
+body.dark-mode lightning-record-view-form,
+body.dark-mode lightning-record-edit-form,
+body.dark-mode lightning-output-field,
+body.dark-mode lightning-input-field {
+  --lwc-colorBackground: #1a1a2e;
+  --lwc-colorBackgroundAlt: #16213e;
+  --lwc-colorBorder: #1e3a5f;
+  --lwc-colorText: #e0e0e0;
+  --lwc-colorTextDefault: #e0e0e0;
+  --lwc-colorTextLabel: #a0a8b8;
+  --lwc-colorBorderInput: #2a4a6b;
+  --lwc-inputColorBackground: #0f2036;
+  --lwc-inputBorderColor: #2a4a6b;
+  --lwc-inputTextColor: #e0e0e0;
+  --lwc-formLabelColor: #a0a8b8;
+  --lwc-cardColorBackground: #16213e;
+  --sds-c-input-color-background: #0f2036;
+  --slds-c-input-color-background: #0f2036;
+  --sds-c-input-color-border: #2a4a6b;
+  --sds-c-input-text-color: #e0e0e0;
+  --sds-c-card-color-background: #16213e;
+  --slds-c-card-color-background: #16213e;
+}
+
+/* ── Page / app shell ── */
+body.dark-mode .desktop,
+body.dark-mode .viewport,
+body.dark-mode .oneAppLayoutHost,
+body.dark-mode .flexipagePageContainer,
+body.dark-mode [class*="slds-theme_default"],
+body.dark-mode [class*="slds-theme_shade"] {
+  background-color: #1a1a2e !important;
+  color: #e0e0e0 !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Top navigation bar ── */
+body.dark-mode .slds-global-header,
+body.dark-mode .slds-global-header__item,
+body.dark-mode .globalHeader,
+body.dark-mode .oneGlobalNav {
+  background-color: #0a0a1a !important;
+  border-bottom-color: #1e3a5f !important;
+}
+
+body.dark-mode .slds-global-header .slds-icon,
+body.dark-mode .slds-global-header lightning-icon {
+  fill: #8899aa !important;
+  color: #8899aa !important;
+}
+
+/* ── Context / tab bar ── */
+body.dark-mode .slds-context-bar,
+body.dark-mode .tabsetHeader,
+body.dark-mode .oneConsoleTabBar,
+body.dark-mode .branding-actions,
+body.dark-mode .slds-context-bar__primary {
+  background-color: #0d1b2a !important;
+  border-bottom-color: #1e3a5f !important;
+}
+
+body.dark-mode .slds-context-bar__item,
+body.dark-mode .tabBarItem,
+body.dark-mode .slds-context-bar__item--divider-left,
+body.dark-mode .slds-context-bar__item--divider-right {
+  background-color: #0d1b2a !important;
+  color: #a0a8b8 !important;
+  border-color: #1e3a5f !important;
+}
+
+body.dark-mode .slds-context-bar__item.slds-is-active,
+body.dark-mode .slds-context-bar__item.active,
+body.dark-mode .tabBarItem.slds-is-active,
+body.dark-mode .tabBarItem.active {
+  background-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-context-bar__item:hover,
+body.dark-mode .tabBarItem:hover {
+  background-color: #16304f !important;
+}
+
+body.dark-mode .slds-context-bar__item .slds-truncate,
+body.dark-mode .tabBarItem .slds-truncate {
+  color: #c0ccd8 !important;
+}
+
+/* ── Cards and panels ── */
+body.dark-mode .slds-card,
+body.dark-mode .slds-card__body,
+body.dark-mode .slds-card__header,
+body.dark-mode .slds-card__footer,
+body.dark-mode .slds-panel,
+body.dark-mode .slds-split-view,
+body.dark-mode .slds-split-view__list-item,
+body.dark-mode lightning-card,
+body.dark-mode .slds-box,
+body.dark-mode .forceHighlightsPanel,
+body.dark-mode .forceRecordLayout,
+body.dark-mode .oneRecordHomeFlexipage2,
+body.dark-mode .slds-region,
+body.dark-mode .slds-region_narrow {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+  transition: background-color 0.2s ease;
+}
+
+/* ── Sidebar / left column ── */
+body.dark-mode .slds-nav-vertical,
+body.dark-mode .slds-nav-vertical__item,
+body.dark-mode .forceRelatedListContainer,
+body.dark-mode .relatedListContainer,
+body.dark-mode .slds-split-view__list-item-action {
+  background-color: #0d1b2a !important;
+  color: #a0a8b8 !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── Page header (enquiry header) ── */
+body.dark-mode .slds-page-header,
+body.dark-mode .slds-page-header__row,
+body.dark-mode .slds-page-header__col-title,
+body.dark-mode .forceDetailPanelDesktop,
+body.dark-mode .highlights5-_container,
+body.dark-mode .forceHighlightsPanelItem {
+  background-color: #16213e !important;
+  border-bottom-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Form elements ── */
+body.dark-mode .slds-form-element,
+body.dark-mode .slds-form-element__label,
+body.dark-mode .slds-form-element__static,
+body.dark-mode .slds-form-element__help,
+body.dark-mode .forcePageBlockItem,
+body.dark-mode .forceOutputField,
+body.dark-mode .forceOutputLookup,
+body.dark-mode .forceOutputText,
+body.dark-mode .forceOutputUrl,
+body.dark-mode .forceOutputTextArea,
+body.dark-mode .outputLookupContainer,
+body.dark-mode .slds-form-element__row {
+  color: #a0a8b8 !important;
+  transition: color 0.2s ease;
+}
+
+body.dark-mode .slds-form-element__control .slds-form-element__static,
+body.dark-mode .forceOutputField .outputData {
+  color: #e0e0e0 !important;
+}
+
+/* ── Inputs, textareas, selects ── */
+body.dark-mode .slds-input,
+body.dark-mode .slds-textarea,
+body.dark-mode .slds-select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="search"],
+body.dark-mode input[type="tel"],
+body.dark-mode input[type="url"],
+body.dark-mode input[type="number"],
+body.dark-mode input[type="date"],
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode .slds-combobox__form-element,
+body.dark-mode .slds-combobox__input {
+  background-color: #0f2036 !important;
+  border-color: #2a4a6b !important;
+  color: #e0e0e0 !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark-mode .slds-input:focus,
+body.dark-mode .slds-textarea:focus,
+body.dark-mode .slds-select:focus,
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: #5a9fd4 !important;
+  box-shadow: 0 0 0 1px #5a9fd4 !important;
+  outline: none;
+}
+
+body.dark-mode ::placeholder {
+  color: #556677 !important;
+}
+
+/* ── Buttons ── */
+body.dark-mode .slds-button,
+body.dark-mode button:not(.slds-button--icon-bare):not(.slds-button_icon-bare) {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.dark-mode .slds-button_neutral,
+body.dark-mode .slds-button--neutral,
+body.dark-mode .uiButton,
+body.dark-mode .slds-button:not(.slds-button_brand):not(.slds-button--brand):not(.slds-button_destructive):not(.slds-button_success) {
+  background-color: #162032 !important;
+  border-color: #2a4a6b !important;
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode .slds-button_neutral:hover,
+body.dark-mode .slds-button--neutral:hover {
+  background-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-button_brand,
+body.dark-mode .slds-button--brand {
+  background-color: #1e3a5f !important;
+  border-color: #2a6abf !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-button_brand:hover,
+body.dark-mode .slds-button--brand:hover {
+  background-color: #1e4a7f !important;
+}
+
+/* ── Dropdowns ── */
+body.dark-mode .slds-dropdown,
+body.dark-mode .slds-dropdown__list,
+body.dark-mode .dropdown-trigger .dropdown-panel,
+body.dark-mode .slds-dropdown_left,
+body.dark-mode .slds-dropdown_right,
+body.dark-mode .uiMenu,
+body.dark-mode .dropdown__list {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .slds-dropdown__item,
+body.dark-mode .slds-dropdown__item a,
+body.dark-mode .uiMenuItem,
+body.dark-mode .slds-listbox__item {
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode .slds-dropdown__item:hover,
+body.dark-mode .slds-listbox__item:hover,
+body.dark-mode .slds-dropdown__item:focus,
+body.dark-mode .slds-has-focus {
+  background-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Listbox / combobox options ── */
+body.dark-mode .slds-listbox__option,
+body.dark-mode .slds-media__body {
+  background-color: #16213e !important;
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode .slds-listbox__option:hover,
+body.dark-mode .slds-listbox__option_plain:hover {
+  background-color: #1e3a5f !important;
+}
+
+/* ── Modals / backdrops ── */
+body.dark-mode .slds-backdrop,
+body.dark-mode .slds-backdrop_open {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.dark-mode .slds-modal__container,
+body.dark-mode .slds-modal__header,
+body.dark-mode .slds-modal__content,
+body.dark-mode .slds-modal__footer {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-modal__header {
+  background-color: #0d1b2a !important;
+}
+
+/* ── Tables ── */
+body.dark-mode .slds-table,
+body.dark-mode .slds-table thead th,
+body.dark-mode .slds-table tbody tr,
+body.dark-mode .slds-table tbody td {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-table thead th {
+  background-color: #0d1b2a !important;
+  color: #a0a8b8 !important;
+}
+
+body.dark-mode .slds-table tbody tr:hover td {
+  background-color: #1e3a5f !important;
+}
+
+/* ── Tabs (Case Central: Details, Related, History) ── */
+body.dark-mode .slds-tabs_default,
+body.dark-mode .slds-tabs--default,
+body.dark-mode .slds-tabs_default__nav,
+body.dark-mode .slds-tabs--default__nav {
+  border-bottom-color: #1e3a5f !important;
+  background-color: #16213e !important;
+}
+
+body.dark-mode .slds-tabs_default__item,
+body.dark-mode .slds-tabs--default__item {
+  color: #a0a8b8 !important;
+}
+
+body.dark-mode .slds-tabs_default__item.slds-is-active,
+body.dark-mode .slds-tabs--default__item.slds-is-active {
+  border-bottom-color: #5a9fd4 !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-tabs_default__content,
+body.dark-mode .slds-tabs--default__content {
+  background-color: #16213e !important;
+}
+
+/* ── Accordion ── */
+body.dark-mode .slds-accordion__section,
+body.dark-mode lightning-accordion-section,
+body.dark-mode .slds-accordion__summary {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-accordion__summary-heading button {
+  color: #c0ccd8 !important;
+}
+
+/* ── Utility / footer bar (Omni-Channel) ── */
+body.dark-mode .slds-utility-bar,
+body.dark-mode .slds-utility-bar__item,
+body.dark-mode .oneUtilityBar,
+body.dark-mode .slds-utility-bar__panel {
+  background-color: #0a0a1a !important;
+  border-top-color: #1e3a5f !important;
+  color: #a0a8b8 !important;
+}
+
+body.dark-mode .slds-utility-bar__item:hover {
+  background-color: #0d1b2a !important;
+}
+
+/* ── Badges and pills ── */
+body.dark-mode .slds-badge,
+body.dark-mode .slds-pill {
+  background-color: #1e3a5f !important;
+  color: #c0ccd8 !important;
+  border-color: #2a4a6b !important;
+}
+
+/* ── Icons ── */
+body.dark-mode .slds-icon,
+body.dark-mode .slds-button__icon,
+body.dark-mode lightning-icon svg,
+body.dark-mode .slds-icon use {
+  fill: #8899aa !important;
+  color: #8899aa !important;
+}
+
+/* Keep coloured action/status icons visible */
+body.dark-mode .slds-icon-action-edit,
+body.dark-mode .slds-icon-action-new,
+body.dark-mode .slds-icon-custom-custom {
+  fill: unset !important;
+}
+
+/* ── Dividers and borders ── */
+body.dark-mode .slds-has-divider_top,
+body.dark-mode .slds-has-divider_bottom,
+body.dark-mode hr,
+body.dark-mode .slds-section__title {
+  border-color: #1e3a5f !important;
+}
+
+/* ── Text colours ── */
+body.dark-mode .slds-text-heading_large,
+body.dark-mode .slds-text-heading_medium,
+body.dark-mode .slds-text-heading_small,
+body.dark-mode .slds-text-title,
+body.dark-mode .slds-text-title_caps,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .slds-text-body_small,
+body.dark-mode .slds-text-body_regular,
+body.dark-mode p, body.dark-mode span:not([class*="icon"]),
+body.dark-mode label {
+  color: #c0ccd8 !important;
+}
+
+/* Preserve warning/error colours */
+body.dark-mode .slds-text-color_error,
+body.dark-mode .slds-theme_error,
+body.dark-mode .slds-has-error .slds-form-element__help,
+body.dark-mode [class*="error"],
+body.dark-mode [class*="warning"],
+body.dark-mode .warningText,
+body.dark-mode .toastMessage.slds-theme_error {
+  color: #ff6b6b !important;
+}
+
+body.dark-mode .slds-text-color_success,
+body.dark-mode .slds-theme_success {
+  color: #4caf8c !important;
+}
+
+/* ── Links ── */
+body.dark-mode a,
+body.dark-mode .slds-button_reset {
+  color: #5a9fd4 !important;
+}
+
+body.dark-mode a:hover {
+  color: #7bbde8 !important;
+}
+
+/* ── Scrollbars ── */
+body.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #0d1b2a;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background-color: #1e3a5f;
+  border-radius: 4px;
+  border: 2px solid #0d1b2a;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background-color: #2a5080;
+}
+
+/* ── Salesforce theme overrides ── */
+body.dark-mode [class*="slds-theme_inverse"] {
+  /* Already dark — leave mostly alone, just adjust text if needed */
+  color: #e0e0e0 !important;
+}
+
+/* ── Lookup / search results ── */
+body.dark-mode .slds-lookup__item-action,
+body.dark-mode .forceSearchInputLookup .lookup__list,
+body.dark-mode .slds-lookup__list {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode .slds-lookup__item-action:hover {
+  background-color: #1e3a5f !important;
+}
+
+/* ── Toasts / notifications ── */
+body.dark-mode .slds-notify_container .slds-notify,
+body.dark-mode .toastContainer .toastMessage {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Inline-edit pencil icons ── */
+body.dark-mode .slds-button_icon-edit,
+body.dark-mode .inlineEditTrigger {
+  color: #8899aa !important;
+  fill: #8899aa !important;
+}
+
+/* ── Wrap Up / Case Central form specific ── */
+body.dark-mode .caseFooterComponent,
+body.dark-mode .wrapUpContainer,
+body.dark-mode .forcePageBlockSectionItem,
+body.dark-mode .forcePageBlock,
+body.dark-mode .forcePageBlockSection {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Knowledge sidebar ── */
+body.dark-mode .knowledge-panel,
+body.dark-mode .knowledgeOneUI,
+body.dark-mode [class*="knowledge"] {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Omni-Channel status indicator ── */
+body.dark-mode .omniChannelStatus,
+body.dark-mode .presenceStatusIcon {
+  background-color: #0d1b2a !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── Omni-Channel widget2 (new status bar) ── */
+body.dark-mode .widget2StatusContainer,
+body.dark-mode .widget2StatusGrid {
+  background-color: #0d1b2a !important;
+  color: #a0a8b8 !important;
+}
+body.dark-mode .offlineStatus {
+  color: #a0a8b8 !important;
+}
+
+/* ── Context bar / app nav text ── */
+body.dark-mode .slds-context-bar { color: #c0ccd8; }
+body.dark-mode .menu__header { background-color: #0d1b2a !important; color: #a0a8b8 !important; }
+body.dark-mode .text-heading--label,
+body.dark-mode .slds-text-heading--label { color: #a0a8b8 !important; }
+
+/* ── Chatter / Activity feed (Aura light-DOM components) ── */
+body.dark-mode .cuf-entityLinkId,
+body.dark-mode .entityLinkHover,
+body.dark-mode .forceChatterEntityLink { color: #5a9fd4 !important; }
+body.dark-mode .cuf-rsFieldValue,
+body.dark-mode .uiOutputText,
+body.dark-mode .cuf-additionalActorLink { color: #c0ccd8 !important; }
+body.dark-mode .cuf-feedback.slds-feed__item-comments { background-color: #1a2a3a !important; }
+
+/* ── Utility panel footers ── */
+body.dark-mode .executionPanelFooter,
+body.dark-mode .browserPanelFooter,
+body.dark-mode .footerLayoutItem {
+  background-color: #0d1b2a !important;
+  border-color: #1e3a5f !important;
+  color: #a0a8b8 !important;
+}
+
+/* ── Pills (context bar search results, lookups) ── */
+body.dark-mode .slds-pill,
+body.dark-mode .slds-pill_link {
+  background-color: #1e3a5f !important;
+  border-color: #2a4a6b !important;
+  color: #c0ccd8 !important;
+}
+
+/* ============================================================
+   ADDITIONAL OVERRIDES — targeting remaining white areas
+   ============================================================ */
+
+/* ── Root-level CSS variable overrides ─────────────────────────────────────
+   :root:has(body.dark-mode) lets us override Salesforce's root tokens.
+   The JS in content.js also does this via inline style on documentElement
+   (inline always wins), but this catches any timing gaps.
+   ─────────────────────────────────────────────────────────────────────── */
+:root:has(body.dark-mode) {
+  --lwc-brandHeader: #0d1b2a;
+  --lwc-brandLightActive: #1e3a5f;
+  --lwc-brandPrimaryTransparent10: rgba(30, 58, 95, 0.3);
+  --lwc-colorBackgroundRowHover: #1e3a5f;
+  --lwc-colorBackground: #1a1a2e;
+  --lwc-colorBackgroundAlt: #16213e;
+  --lwc-colorBorder: #1e3a5f;
+  --lwc-colorText: #e0e0e0;
+  --lwc-colorTextDefault: #e0e0e0;
+  --lwc-colorTextLabel: #a0a8b8;
+  --lwc-colorTextPlaceholder: #556677;
+  --lwc-colorTextLink: #5a9fd4;
+  --lwc-colorBorderInput: #2a4a6b;
+  --lwc-colorBackgroundInput: #0f2036;
+  --lwc-inputColorBackground: #0f2036;
+  --lwc-inputBorderColor: #2a4a6b;
+  --lwc-inputTextColor: #e0e0e0;
+  --lwc-formElementColor: #e0e0e0;
+  --lwc-formLabelColor: #a0a8b8;
+  --lwc-cardColorBackground: #16213e;
+  --lwc-cardHeaderColor: #e0e0e0;
+  --slds-g-color-surface-1: #16213e;
+  --slds-g-color-surface-2: #1a1a2e;
+  --slds-g-color-surface-inverse: #0d1b2a;
+  --slds-g-color-neutral-base-100: #16213e;
+  --slds-g-color-neutral-base-95: #1a1a2e;
+  --slds-g-color-neutral-base-10: #e0e0e0;
+  --slds-g-color-on-surface-1: #e0e0e0;
+  --slds-g-color-border-1: #1e3a5f;
+  --slds-g-color-brand-base-90: #1e3a5f;
+  --slds-g-color-brand-base-95: #162032;
+  --sds-c-input-color-background: #0f2036;
+  --slds-c-input-color-background: #0f2036;
+  --sds-c-card-color-background: #16213e;
+  --slds-c-card-color-background: #16213e;
+}
+
+/* ── Flexipage region / record home containers ── */
+body.dark-mode flexipage-record-home-template-desktop,
+body.dark-mode flexipage-record-home-template2-desktop,
+body.dark-mode flexipage-record-home-template,
+body.dark-mode flexipage-component2,
+body.dark-mode .flexipageRegion,
+body.dark-mode .flexipageRegion__width,
+body.dark-mode .region,
+body.dark-mode .DESKTOP,
+body.dark-mode .SMALL,
+body.dark-mode .flexipage-component {
+  background-color: #1a1a2e !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Record highlights panel (case number + action buttons header) ── */
+body.dark-mode force-highlights-panel,
+body.dark-mode records-lwc-highlights-panel,
+body.dark-mode .highlights5-_container,
+body.dark-mode .highlights5-actions,
+body.dark-mode .highlights5-record-header,
+body.dark-mode .highlights5-header,
+body.dark-mode .slds-page-header--record-home,
+body.dark-mode .slds-media.slds-no-space,
+body.dark-mode .entityNameTitle {
+  background-color: #16213e !important;
+  color: #e0e0e0 !important;
+  border-bottom-color: #1e3a5f !important;
+}
+
+/* ── Record detail / field summary row (Subject, Status, Student) ── */
+body.dark-mode .highlights5-detail-row,
+body.dark-mode .highlights5-detail-item,
+body.dark-mode .forceHighlightsPanelWrapper,
+body.dark-mode .forceHighlightsPanelDesktop {
+  background-color: #16213e !important;
+  color: #a0a8b8 !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── Search bar (global header search) ── */
+body.dark-mode .slds-global-header__search,
+body.dark-mode .forceSearchAssistant,
+body.dark-mode .forceSearchAssistant .search-button,
+body.dark-mode .globalSearchTypeahead,
+body.dark-mode input[data-aura-class*="search"],
+body.dark-mode .slds-global-header .slds-input {
+  background-color: #0f2036 !important;
+  color: #e0e0e0 !important;
+  border-color: #2a4a6b !important;
+}
+
+/* ── Wrap Up / Case Central content container ── */
+body.dark-mode .wrapUpForm,
+body.dark-mode .forcePageBlockSectionRow,
+body.dark-mode .forcePageBlockItem .fieldComponent,
+body.dark-mode .forceOutputField,
+body.dark-mode c-wrap-up,
+body.dark-mode [class*="wrapUp"],
+body.dark-mode [class*="wrap-up"] {
+  background-color: #16213e !important;
+  color: #e0e0e0 !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── Generic white-background Aura / LWC host elements ── */
+/* Targets any LWC host element that Salesforce has set a white bg on */
+body.dark-mode [data-aura-rendered-by],
+body.dark-mode [data-component-id] {
+  background-color: transparent;
+}
+
+/* ── Action bar / button row in record header ── */
+body.dark-mode .actionsContainer,
+body.dark-mode .actionsMenuContainer,
+body.dark-mode .forceActionBar,
+body.dark-mode .forceActionsContainer,
+body.dark-mode .forceRecordCRUDComponent {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── High-contrast text enforcement ── */
+/* Ensure any text that survived as dark-on-dark or light-on-light is fixed */
+body.dark-mode .slds-truncate,
+body.dark-mode .slds-cell-wrap,
+body.dark-mode .outputLookupLink,
+body.dark-mode .forceOutputLookup a {
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode strong,
+body.dark-mode b {
+  color: #e0e0e0 !important;
+}
+
+/* ── Global search assistant panel — outer container (white parent behind both panels) ── */
+/* DevTools confirmed: DIV.assistantPanel.uiPanel--default is rgb(255,255,255)           */
+body.dark-mode .assistantPanel,
+body.dark-mode .uiPanel--default,
+body.dark-mode .forceSearchAssistantDialog,
+body.dark-mode .saDialogPaneContainer,
+body.dark-mode .saDialogPane,
+body.dark-mode .saDialogPaneLeft,
+body.dark-mode .panel-content.scrollable {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+}
+
+/* ── Search right help panel — custom element + light DOM ── */
+/* DevTools: SEARCH_DIALOG-ASSISTANT-DIALOG-HELP-PANEL.forceSearchAssistantSecondaryPanel */
+body.dark-mode search_dialog-assistant-dialog-help-panel,
+body.dark-mode .forceSearchAssistantSecondaryPanel {
+  background-color: #16213e !important;
+}
+
+/* ── Search left results list — custom element ── */
+body.dark-mode search_dialog-instant-results-list {
+  background-color: #16213e !important;
+}
+
+/* ── Global search bar typeahead panel ── */
+/* Left results column: needs explicit background (defaults transparent)  */
+body.dark-mode .forceSearchBar,
+body.dark-mode .forceSearch,
+body.dark-mode .forceGlobalSearch,
+body.dark-mode .globalSearchTypeahead,
+body.dark-mode .forceSearchDesktop,
+body.dark-mode .searchResults,
+body.dark-mode .search-results,
+body.dark-mode .slds-search-box__list,
+body.dark-mode .autocompleteList,
+body.dark-mode [class*="globalSearch"],
+body.dark-mode [class*="GlobalSearch"],
+body.dark-mode [class*="searchResult"] {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* Right suggestions/help column: white panel */
+body.dark-mode .forceGlobalSearchHelp,
+body.dark-mode .forceSearchHelp,
+body.dark-mode [class*="searchHelp"],
+body.dark-mode [class*="SearchHelp"],
+body.dark-mode [class*="SearchSuggestion"],
+body.dark-mode [class*="searchSuggestion"],
+body.dark-mode .searchAssistance,
+body.dark-mode .forceSearchAssistanceDesktop {
+  background-color: #16213e !important;
+  color: #e0e0e0 !important;
+  border-left-color: #1e3a5f !important;
+}
+
+body.dark-mode [class*="searchHelp"] h2,
+body.dark-mode [class*="searchHelp"] p,
+body.dark-mode [class*="SearchHelp"] h2,
+body.dark-mode [class*="SearchHelp"] p,
+body.dark-mode .forceGlobalSearchHelp h2,
+body.dark-mode .forceGlobalSearchHelp p {
+  color: #a0a8b8 !important;
+}
+
+/* ── App navigation flyout dropdown (context bar nav items) ── */
+body.dark-mode .oneNavMenu,
+body.dark-mode .forceAppNavMenu,
+body.dark-mode .slds-context-bar__dropdown,
+body.dark-mode .contextBarDropdown {
+  background-color: #16213e !important;
+  border-color: #1e3a5f !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .navItem,
+body.dark-mode .navLink,
+body.dark-mode .forceAppNavItem,
+body.dark-mode .forceAppNavMenu a,
+body.dark-mode .oneNavMenu a,
+body.dark-mode .oneNavMenu li,
+body.dark-mode .slds-nav-vertical__item,
+body.dark-mode .slds-nav-vertical__action {
+  background-color: #16213e !important;
+  color: #c0ccd8 !important;
+}
+
+body.dark-mode .navItem:hover,
+body.dark-mode .navLink:hover,
+body.dark-mode .forceAppNavItem:hover,
+body.dark-mode .forceAppNavMenu a:hover,
+body.dark-mode .slds-nav-vertical__action:hover,
+body.dark-mode .navItem.slds-is-active,
+body.dark-mode .navItem[aria-selected="true"],
+body.dark-mode .oneNavMenu li.slds-has-focus,
+body.dark-mode .oneNavMenu li:hover {
+  background-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Monash University branding rectangle (global header top-left) ── */
+/* The background container is darkened; the logo image itself is hosted  */
+/* externally — if the PNG has a built-in white background, a CSS filter  */
+/* is the only option short of replacing the image file in Salesforce.    */
+body.dark-mode .slds-icon-waffle_container,
+body.dark-mode .appLauncherTrigger,
+body.dark-mode .slds-global-header__item--branding,
+body.dark-mode .slds-global-header .branding,
+body.dark-mode .slds-global-header__item:first-child {
+  background-color: #0a0a1a !important;
+  border-color: #1e3a5f !important;
+}
+
+/* Attempt to make the logo image visible on the dark background.         */
+/* filter: brightness(0) invert(1) turns any dark logo white.             */
+/* If the logo PNG has a white background baked in, this will invert it   */
+/* to black — in that case only replacing the image in Salesforce fixes it.*/
+body.dark-mode .slds-global-header__item:first-child img,
+body.dark-mode .slds-global-header .branding img,
+body.dark-mode .slds-global-header .brandBand img,
+body.dark-mode .oneGlobalNav .branding img {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* ── Home page dashboard grid layout ── */
+/* --slds-g-color-neutral-base-100 / -95 are set locally by this component,
+   overriding the :root values. Direct property overrides are required.    */
+body.dark-mode .dashboard,
+body.dark-mode .grid-layout,
+body.dark-mode .grid-layout-header,
+body.dark-mode .grid-layout-header > div,
+body.dark-mode .grid-layout-header > div > div,
+body.dark-mode .grid-layout-body,
+body.dark-mode .grid-layout-body > div,
+body.dark-mode .grid-layout-body > div > div {
+  background-color: #16213e !important;
+  color: #e0e0e0 !important;
+  border-color: #1e3a5f !important;
+  --slds-g-color-neutral-base-100: #16213e;
+  --slds-g-color-neutral-base-95: #1a1a2e;
+}
+
+/* ── Wrap Up action bar ([lwc-34n15cmj79s-host]) ── */
+/* This is the white bar containing Cancel/Save buttons in the Wrap Up.   */
+/* The lwc-HASH-host attribute is Salesforce's compile-time scope ID —    */
+/* it may change after a Salesforce platform release.                     */
+body.dark-mode [lwc-34n15cmj79s-host] {
+  background-color: #16213e !important;
+  border-top-color: #1e3a5f !important;
+  color: #e0e0e0 !important;
+}
+
+/* ── Knowledge search panel ── */
+/* All elements confirmed in light DOM via DevTools — standard selectors work. */
+body.dark-mode .forceKnowledgeArticleSearchDesktop,
+body.dark-mode .forceKnowledgeArticleSearchInputDesktop,
+body.dark-mode .forceSearchInputDesktop,
+body.dark-mode .articleSearchContainer,
+body.dark-mode .inputWrapper,
+body.dark-mode .cViewEnquiryDraft,
+body.dark-mode .forceSearchNoResults,
+body.dark-mode .uiScroller.forceSearchResultsList {
+  background-color: #16213e !important;
+  color: #e0e0e0 !important;
+  border-color: #1e3a5f !important;
+}
+
+body.dark-mode .forceKnowledgeArticleSearchDesktop input,
+body.dark-mode .forceKnowledgeArticleSearchDesktop .slds-input,
+body.dark-mode .forceKnowledgeArticleSearchInputDesktop input {
+  background-color: #0f2036 !important;
+  color: #e0e0e0 !important;
+  border-color: #2a4a6b !important;
+}
+
+body.dark-mode .newArticleButton {
+  background-color: #162032 !important;
+  color: #e0e0e0 !important;
+  border-color: #2a4a6b !important;
+}
